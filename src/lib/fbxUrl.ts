@@ -203,6 +203,46 @@ export function isProbablyFbxUrl(urlStr: string): boolean {
   }
 }
 
+let preferPhpEndpoints = false;
+
 export function getProxyUrl(targetUrl: string): string {
-  return `/api/fbx-proxy?url=${encodeURIComponent(targetUrl)}`;
+  const endpoint = preferPhpEndpoints ? './api/fbx-proxy.php' : './api/fbx-proxy';
+  return `${endpoint}?url=${encodeURIComponent(targetUrl)}`;
+}
+
+function isHtmlOrMissing(res: Response): boolean {
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  return res.status === 404 || res.status === 405 || ct.includes('text/html');
+}
+
+export async function fetchPromptsCatalog(signal?: AbortSignal): Promise<Response> {
+  const primary = preferPhpEndpoints ? './api/prompts.php' : './api/prompts';
+  const res = await fetch(primary, { signal });
+  if (!preferPhpEndpoints && isHtmlOrMissing(res)) {
+    const fallback = await fetch('./api/prompts.php', { signal });
+    if (fallback.ok && !(fallback.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
+      preferPhpEndpoints = true;
+    }
+    return fallback;
+  }
+  return res;
+}
+
+export async function fetchFbxViaProxy(
+  targetUrl: string,
+  signal?: AbortSignal
+): Promise<Response> {
+  const encoded = encodeURIComponent(targetUrl);
+  const primary = preferPhpEndpoints
+    ? `./api/fbx-proxy.php?url=${encoded}`
+    : `./api/fbx-proxy?url=${encoded}`;
+  const res = await fetch(primary, { signal });
+  if (!preferPhpEndpoints && isHtmlOrMissing(res)) {
+    const fallback = await fetch(`./api/fbx-proxy.php?url=${encoded}`, { signal });
+    if (fallback.ok && !(fallback.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
+      preferPhpEndpoints = true;
+    }
+    return fallback;
+  }
+  return res;
 }

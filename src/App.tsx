@@ -34,7 +34,8 @@ import {
   DEFAULT_ANIMATION_BLOB_URL,
   DEFAULT_ANIMATION_FILENAME,
   formatAnimationTitle,
-  getProxyUrl,
+  fetchFbxViaProxy,
+  fetchPromptsCatalog,
   normalizeFbxUrl,
   type AnimationCatalogEntry,
 } from './lib/fbxUrl';
@@ -259,12 +260,12 @@ export default function App() {
     });
   }, []);
 
-  // Load prompts catalog from Express proxy (/api/prompts)
+  // Load prompts catalog from Node Express (/api/prompts) or PHP (./api/prompts.php)
   const fetchCatalog = useCallback(async () => {
     setCatalogLoading(true);
     setCatalogError(null);
     try {
-      const res = await fetch('/api/prompts');
+      const res = await fetchPromptsCatalog();
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `HTTP ${res.status}`);
@@ -314,9 +315,7 @@ export default function App() {
       setErrorMessage(null);
 
       try {
-        const res = await fetch(getProxyUrl(normalized.resolvedUrl), {
-          signal: controller.signal,
-        });
+        const res = await fetchFbxViaProxy(normalized.resolvedUrl, controller.signal);
         if (!res.ok) {
           const payload = await res.json().catch(() => ({}));
           throw new Error(
@@ -752,9 +751,7 @@ export default function App() {
         const fetched = await Promise.all(
           project.clips.map(async (ref) => {
             const normalized = normalizeFbxUrl(ref.url);
-            const res = await fetch(getProxyUrl(normalized.resolvedUrl), {
-              signal: controller.signal,
-            });
+            const res = await fetchFbxViaProxy(normalized.resolvedUrl, controller.signal);
             if (!res.ok) {
               const payload = await res.json().catch(() => ({}));
               throw new Error(

@@ -11,7 +11,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   CHARACTER_PRESETS,
-  getProxyUrl,
+  fetchFbxViaProxy,
   type CharacterPresetId,
 } from '../lib/fbxUrl';
 import {
@@ -1493,7 +1493,7 @@ export const MixamoViewport = forwardRef<MixamoViewportHandle, MixamoViewportPro
           if (!charBuf) {
             propsRef.current.onCharacterLoading?.(true, preset.label);
             try {
-              const res = await fetch(getProxyUrl(preset.url));
+              const res = await fetchFbxViaProxy(preset.url);
               if (!res.ok) {
                 const payload = await res.json().catch(() => ({}));
                 throw new Error(payload.error || `HTTP ${res.status}`);

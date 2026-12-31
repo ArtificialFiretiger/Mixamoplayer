@@ -59,6 +59,15 @@ npm start
 
 The server listens on port `3000` (configurable via `PORT`).
 
+## Deploying to PHP / Apache Shared Hosting (Subfolder Ready)
+
+The Vite build uses relative asset paths (`base: './'`) and bundles drop-in PHP proxy endpoints inside `dist/api/` (`prompts.php`, `fbx-proxy.php`, `health.php`) plus `dist/.htaccess`:
+
+1. Run `npm run build`.
+2. Upload the **contents of `dist/`** (including the hidden `.htaccess` file and `api/` folder) to your subfolder (for example, `public_html/mixamoplayer/`).
+3. Ensure PHP has `cURL` (or `allow_url_fopen`) enabled. You can verify at `https://your-domain.com/mixamoplayer/api/health.php`.
+4. Even if Apache `mod_rewrite` is disabled, the frontend automatically falls back to `./api/prompts.php` and `./api/fbx-proxy.php`.
+
 ## Architecture
 
 - `server.ts` — Express backend with `/api/prompts` and `/api/fbx-proxy`, LRU caching, SSRF checks, and Vite middleware in development.
