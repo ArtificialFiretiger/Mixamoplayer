@@ -29,7 +29,7 @@ An interactive 3D FBX animation player, multi-clip timeline sequencer, and Mixam
 - **Export Frame & Render Video**:
   - **Export Current Frame**: Save the current 3D view as lossless **PNG** or compact **JPEG**, or copy it directly to your clipboard as **PNG**, at stage size or presets (`1280×720`, `1920×1080`, `1080×1080`, `1080×1920`), with optional floor & grid stage and 3D camera path overlays.
   - **Render Video**: Render the full multi-clip timeline and camera keyframe animation directly in the browser via `MediaRecorder` + canvas capture (`MP4 H.264` where supported, otherwise `WebM VP9/VP8`). Choose resolution, frame rate (`24` / `30` / `60` fps), quality bitrate (`4` / `8` / `14` Mbps), overlays, track frame-by-frame progress with cancel support, preview the rendered clip inline, and download it.
-- **Studio Playback Controls**: Collapsible bottom dock with play/pause, frame stepping, timeline ruler scrubbing, loop modes (`Loop`, `Once`, `Ping-Pong`), playback speeds (`0.25x`–`2x`), root-motion lock (`Lock XYZ`), floor grid toggle, camera presets (`3/4`, `Front`, `Side`, `Back`, `Top`), and quick buttons for frame export and video rendering.
+- **Studio Playback Controls**: Collapsible bottom dock (optimized with dynamic viewport height `100dvh` and safe-area insets for iPad/iOS) with an always-accessible **Controls** toggle in the top bar and a 44px **Show Controls** button when collapsed, plus play/pause, frame stepping, timeline ruler scrubbing, loop modes (`Loop`, `Once`, `Ping-Pong`), playback speeds (`0.25x`–`2x`), root-motion lock (`Lock XYZ`), floor grid toggle, camera presets (`3/4`, `Front`, `Side`, `Back`, `Top`), and quick buttons for frame export and video rendering.
 
 ## Keyboard Shortcuts
 

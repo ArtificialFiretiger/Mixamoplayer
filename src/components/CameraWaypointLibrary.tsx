@@ -136,7 +136,7 @@ export function CameraWaypointLibrary({
             type="button"
             onClick={onClose}
             aria-label="Close camera paths"
-            className="p-1.5 text-[#8c95a5] hover:text-white hover:bg-white/[0.06] rounded-md transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center text-[#8c95a5] hover:text-white hover:bg-white/[0.06] rounded-md transition-colors cursor-pointer touch-manipulation"
           >
             <X className="w-4 h-4" />
           </button>

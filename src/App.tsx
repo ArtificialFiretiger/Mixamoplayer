@@ -948,7 +948,7 @@ export default function App() {
 
   return (
     <div
-      className="h-screen w-screen flex flex-col overflow-hidden bg-[#111317] text-[#e8ebf1]"
+      className="fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] w-full flex flex-col overflow-hidden bg-[#111317] text-[#e8ebf1]"
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -965,13 +965,13 @@ export default function App() {
         }}
       />
 
-      {/* Minimal 3-Zone Top Bar */}
-      <header className="h-14 shrink-0 px-5 flex items-center justify-between gap-8 bg-[#14171c] border-b border-white/[0.08] z-30">
-        <span className="text-base font-semibold tracking-tight text-[#f3f5f8] whitespace-nowrap shrink-0">
+      {/* Minimal 3-Zone Top Bar (scrollable nav keeps every control reachable on iPad) */}
+      <header className="h-14 shrink-0 px-3 sm:px-5 flex items-center justify-between gap-3 sm:gap-5 bg-[#14171c] border-b border-white/[0.08] z-30">
+        <span className="text-sm sm:text-base font-semibold tracking-tight text-[#f3f5f8] whitespace-nowrap shrink-0">
           MotionLab
         </span>
 
-        <nav className="flex items-center gap-6 text-sm font-medium">
+        <nav className="flex-1 min-w-0 flex items-center justify-start md:justify-center gap-4 lg:gap-6 text-xs sm:text-sm font-medium overflow-x-auto studio-scroll py-1">
           <button
             type="button"
             onClick={() => {
@@ -982,7 +982,7 @@ export default function App() {
                 setLibraryTab('catalog');
               }
             }}
-            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 ${
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 touch-manipulation ${
               drawerOpen && libraryTab === 'catalog'
                 ? 'text-white border-b border-amber-500'
                 : 'text-[#9aa3b2] hover:text-white border-b border-transparent'
@@ -993,7 +993,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setUrlModalOpen(true)}
-            className="text-[#9aa3b2] hover:text-white transition-colors whitespace-nowrap shrink-0 pb-0.5 border-b border-transparent cursor-pointer"
+            className="text-[#9aa3b2] hover:text-white transition-colors whitespace-nowrap shrink-0 pb-0.5 border-b border-transparent cursor-pointer touch-manipulation"
           >
             Load URL
           </button>
@@ -1003,7 +1003,7 @@ export default function App() {
               setTimelinesInitialTab('presets');
               setTimelinesModalOpen(true);
             }}
-            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
+            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 touch-manipulation ${
               timelinesModalOpen
                 ? 'text-white border-b border-amber-500'
                 : 'text-[#9aa3b2] hover:text-white border-b border-transparent'
@@ -1014,7 +1014,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setPathsDrawerOpen((p) => !p)}
-            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
+            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 touch-manipulation ${
               pathsDrawerOpen
                 ? 'text-white border-b border-amber-500'
                 : 'text-[#9aa3b2] hover:text-white border-b border-transparent'
@@ -1024,11 +1024,22 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={() => setDockCollapsed((c) => !c)}
+            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 touch-manipulation ${
+              !dockCollapsed
+                ? 'text-white border-b border-amber-500'
+                : 'text-amber-300 hover:text-white border-b border-transparent'
+            } cursor-pointer`}
+          >
+            Controls
+          </button>
+          <button
+            type="button"
             onClick={() => {
               setExportInitialTab('frame');
               setExportModalOpen(true);
             }}
-            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
+            className={`transition-colors whitespace-nowrap shrink-0 pb-0.5 touch-manipulation ${
               exportModalOpen
                 ? 'text-white border-b border-amber-500'
                 : 'text-[#9aa3b2] hover:text-white border-b border-transparent'
@@ -1046,7 +1057,7 @@ export default function App() {
                 setLibraryTab('favorites');
               }
             }}
-            className={`hidden sm:inline-block transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
+            className={`hidden sm:inline-block transition-colors whitespace-nowrap shrink-0 pb-0.5 touch-manipulation ${
               drawerOpen && libraryTab === 'favorites'
                 ? 'text-white border-b border-amber-500'
                 : 'text-[#9aa3b2] hover:text-white border-b border-transparent'
@@ -1059,10 +1070,11 @@ export default function App() {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#111317] bg-amber-500 hover:bg-amber-400 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-[#111317] bg-amber-500 hover:bg-amber-400 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
         >
           <Upload className="w-3.5 h-3.5" />
-          Upload FBX
+          <span className="hidden sm:inline">Upload FBX</span>
+          <span className="sm:hidden">Upload</span>
         </button>
       </header>
 

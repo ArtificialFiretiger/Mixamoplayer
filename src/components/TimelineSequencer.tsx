@@ -244,38 +244,46 @@ export function TimelineSequencer({
     ticks.push(Number(t.toFixed(2)));
   }
 
+  if (collapsed) {
+    return (
+      <div
+        className="absolute left-1/2 -translate-x-1/2 z-30 pointer-events-auto"
+        style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      >
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label="Show controls"
+          className="h-11 px-5 inline-flex items-center gap-2 rounded-lg bg-[#16191f] border border-amber-500/45 text-xs font-semibold text-amber-300 hover:bg-[#1d222b] active:bg-[#252b37] shadow-2xl transition-colors cursor-pointer whitespace-nowrap touch-manipulation"
+        >
+          <ChevronUp className="w-4 h-4" />
+          Show Controls
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div
-      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none"
-      style={{ width: 'min(1040px, calc(100% - 20px))' }}
+      className="absolute left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none"
+      style={{
+        width: 'min(1040px, calc(100% - 20px))',
+        bottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+      }}
     >
       {/* Top dock collapse tab */}
       <button
         type="button"
         onClick={onToggleCollapse}
-        className="pointer-events-auto mb-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-t-lg bg-[#16191f]/95 border border-b-0 border-white/[0.09] text-[11px] font-medium text-[#9aa3b2] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+        aria-label="Hide controls"
+        className="pointer-events-auto mb-1 min-h-[36px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-t-lg bg-[#16191f]/95 border border-b-0 border-white/[0.12] text-xs font-medium text-[#b5bdcb] hover:text-white active:bg-white/[0.08] transition-colors cursor-pointer whitespace-nowrap touch-manipulation"
       >
-        {collapsed ? (
-          <>
-            <ChevronUp className="w-3.5 h-3.5" />
-            Show Controls
-          </>
-        ) : (
-          <>
-            <ChevronDown className="w-3.5 h-3.5" />
-            Hide Controls
-          </>
-        )}
+        <ChevronDown className="w-4 h-4" />
+        Hide Controls
       </button>
 
       {/* Main Dock */}
-      <div
-        className={`pointer-events-auto w-full rounded-xl bg-[#16191f]/95 border border-white/[0.09] shadow-2xl transition-transform duration-200 ease-out overflow-hidden ${
-          collapsed
-            ? 'translate-y-[120%] opacity-0 pointer-events-none h-0 border-0'
-            : 'translate-y-0 opacity-100'
-        }`}
-      >
+      <div className="pointer-events-auto w-full rounded-xl bg-[#16191f]/95 border border-white/[0.09] shadow-2xl overflow-hidden">
         {/* Row 1: Transport & Timecode */}
         <div className="px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
           <div className="flex items-center gap-1 shrink-0">
