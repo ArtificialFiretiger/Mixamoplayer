@@ -1,0 +1,6 @@
+{
+  "name": "MotionLab — Mixamo FBX Player",
+  "description": "Interactive 3D FBX Mixamo animation player with URL loading, searchable motion prompt library, X-Bot/Y-Bot retargeting, and articulated studio mannequin preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
